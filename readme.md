@@ -1,21 +1,25 @@
 # vision-agent-qc 🔍
 
 > **Battery Cell Visual Quality Control with Multi-Agent Architecture**
-> CNN-based defect detection · A2A Protocol · Cross-session Memory · Production-grade QC pipeline
+> CNN-based defect detection · A2A-style agent messaging · Cross-session Memory · QC pipeline prototype (synthetic data)
+
+---
+
+> **📌 About this repo:** This is a showcase repo — write-up, architecture, and results only. The full implementation lives in a private core repo (kept private to protect the code and as a backup) and is available for a live walkthrough on request, e.g. in an interview.
 
 ---
 
 ## 🎯 What This Is
 
-A production-grade visual quality control system for battery cell manufacturing. Multiple specialized agents communicate via the **A2A (Agent-to-Agent) protocol** to inspect, remember, decide, and learn from every cell that passes through the line.
+A visual quality control prototype for battery cell manufacturing, trained and tested on synthetic images. Multiple specialized agents communicate through an **A2A-style typed message protocol** (own schema, in-process — inspired by Agent-to-Agent, not the Google A2A spec) to inspect, remember, decide, and learn from every cell that passes through the line.
 
 | Gap Covered | How |
 |---|---|
-| **Computer Vision (production)** | CNN defect detection on real manufacturing scenario |
+| **Computer Vision** | CNN defect detection on a simulated cell-production scenario (synthetic images) |
 | **CNNs** | Custom PyTorch CNN — Conv2D, BatchNorm, MaxPool, 5-class output |
 | **Multi-Agent orchestration** | 4 agents with explicit A2A message routing |
 | **Multi-Turn / Memory / Drift** | Memory Agent tracks history across sessions, detects batch drift |
-| **A2A Protocol** | Typed message schema — every agent interaction is a structured A2A message |
+| **A2A-style messaging** | Own typed message schema — every agent interaction is a structured message |
 | **Agentic Benchmarks** | Per-class precision/recall/F1 evaluation on test set |
 
 ---
@@ -31,7 +35,7 @@ A production-grade visual quality control system for battery cell manufacturing.
 ### Multi-Agent Pipeline — A2A Message Flow
 ![Pipeline A2A](screenshots/pipeline_a2a.png)
 
-### Benchmark Results — 98.8% Accuracy on Test Set
+### Benchmark Results — 98.8% Accuracy on Synthetic Test Set
 ![Benchmarks](screenshots/benchmarks.png)
 
 ### Streamlit Dashboard — Pipeline Overview & A2A Flow
@@ -61,7 +65,7 @@ CAMERA / IMAGE INPUT (128x128 RGB)
 │  Cross-session history store        │
 │  Rolling defect rate per batch      │
 │  Recurring pattern detection        │
-│  Drift alert: rate > 40%            │
+│  Defect-rate alert: rate > 40%      │
 └────────────┬────────────────────────┘
              ↓  A2A: history_summary
 ┌─────────────────────────────────────┐
@@ -184,7 +188,7 @@ streamlit run dashboard/app.py
 | Macro F1 | **0.988** |
 | Avg Confidence | **0.985** |
 | High Conf Rate (≥0.80) | **98.4%** |
-| Total Test Samples | 250 |
+| Total Test Samples | 250 (synthetic images) |
 | A2A Messages (per batch) | 50 |
 | Training Epochs | 50 |
 | Best Val Loss | 0.0346 |
@@ -249,7 +253,7 @@ Input: (B, 3, 128, 128)
   → AdaptiveAvgPool2d(4, 4)                                  → (B, 256, 4, 4)
   → Flatten → FC(4096→512) → ReLU → Dropout(0.4) → FC(512→5)
 Output: (B, 5) logits
-Parameters: ~1.2M
+Parameters: ~2.5M (the FC 4096→512 layer alone is ~2.1M)
 ```
 
 ---
