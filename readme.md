@@ -284,4 +284,6 @@ GitHub: [@PRATdoppelEK](https://github.com/PRATdoppelEK)
 
 ## 📄 License
 
-MIT
+© 2026 Prateek Gaur. All rights reserved.
+
+This repository is public so that employers and clients can view my work. Please ask before copying or reusing any part of it.
